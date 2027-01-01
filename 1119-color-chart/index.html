@@ -77,7 +77,7 @@ body.page2 .stepbar,body.page2 #bsa,body.page2 #bsw,body.page2 .zynote,body.page
  </div>
  <div class="zynote" style="margin:.4vh 0 0 2px">注音只是暫時的橋：只標較有把握的音，虛線框加「?」者送氣與否待族語老師確認，沒有注音的音不能用注音表示。用完請關掉。</div>
  <div class="stepbar"><button class="g" id="sprev">◀ 上一步</button><button id="snext">下一步 ▶</button><button class="g" id="sexit">✕ 結束引導</button><span id="scnt"></span><span id="swd" style="font-size:4.2vh;color:#fff;margin-left:14px;font-weight:bold"></span><span class="note" style="margin:0 0 0 10px"></span></div>
- <div class="ipanote">IPA 為依文獻整理的暫定值，「?」表示文獻說法不一或各部落唸法不同（d 南勢多為 [d]，其他語別多為 [ɬ]；ʼ 與 ^ 的描述各文獻不同；o 與 u 常並列）。請族語老師或語言學者確認。</div>
+ <div class="ipanote">IPA 為依文獻整理的暫定值，「?」表示文獻說法不一或各部落唸法不同（d 南勢多為 [d]，其他語別多為 [ɬ]；o 與 u 常並列）。ʼ 為咽頭塞音（pharyngeal stop）[ʡ]，113 年書寫系統稱會厭塞音（epiglottal stop）；^ 為喉塞音（glottal stop）[ʔ]。l 為閃音 [ɾ]、r 為顫音 [r]（吳靜蘭，2018，《阿美語語法概論》二版，原住民族委員會，頁 12–13）。請族語老師或語言學者確認。</div>
  <div class="chart" id="p1">
   <div class="vow" id="vow"></div><div class="sep"></div>
   <div class="cons" id="cons"></div>
@@ -96,11 +96,11 @@ w:['w','#1e88e5','#fff'],l:['l','#cddc39','#222'],r:['r','#d81b60','#fff'],y:['y
 var VOW=['i','e','a','o'];
 var COLS=['唇','齒齦','硬顎','舌根','喉'],ROWS=[['塞音・塞擦音',[['p'],['t','c'],[],['k'],['ʼ']]],['鼻音',[['m'],['n'],[],['ng'],[]]],['擦音',[['f'],['s','d'],[],['x'],['h','^']]],['流音・半元音',[['w'],['l','r'],['y'],[],[]]]];
 var ZY={a:['ㄚ'],i:['ㄧ'],e:['ㄜ'],m:['ㄇ'],n:['ㄋ'],f:['ㄈ'],s:['ㄙ'],h:['ㄏ'],l:['ㄌ'],c:['ㄘ'],p:['ㄅ',1],t:['ㄉ',1],k:['ㄍ',1]};
-var IPA={a:['a'],i:['i'],e:['ə'],o:['o~u',1],p:['p'],t:['t'],c:['ts'],k:['k'],'ʼ':['ʡ / ʔ',1],m:['m'],n:['n'],ng:['ŋ'],f:['f'],s:['s'],d:['ɬ',1],x:['x',1],h:['h'],'^':['ʔ / ʡ',1],w:['w'],l:['l'],r:['r'],y:['j']};
+var IPA={a:['a'],i:['i'],e:['ə'],o:['o~u',1],p:['p'],t:['t'],c:['ts'],k:['k'],'ʼ':['ʡ'],m:['m'],n:['n'],ng:['ŋ'],f:['f'],s:['s'],d:['ɬ',1],x:['x',1],h:['h'],'^':['ʔ'],w:['w'],l:['ɾ'],r:['r'],y:['j']};
 var P2V=[['i',0,0,'i'],['o',0,2,'o~u',1],['e',1,1,'ə'],['a',2,1,'a']];
-var P2C=[['m',0,0,'m'],['n',0,1,'n'],['ng',0,3,'ŋ'],['p',1,0,'p'],['t',1,1,'t'],['k',1,3,'k'],['ʼ',1,4,'ʡ',1],['^',1,5,'ʔ',1],['c',2,1,'ts'],['f',3,0,'f'],['s',3,1,'s'],['x',3,3,'x',1],['h',3,5,'h'],['d',4,1,'ɬ',1],['r',5,1,'r'],['l',6,1,'l'],['w',7,0,'w'],['y',7,2,'j']];
-var P2COL=[['唇','Labial'],['齒・齒齦','Dental/Alv.'],['硬顎','Palatal'],['軟顎','Velar'],['會厭','Epiglottal'],['喉','Glottal']];
-var P2ROW=[['鼻音','Nasal'],['塞音','Plosive'],['塞擦音','Affricate'],['擦音','Fricative'],['側擦音','Lat. fric.'],['閃・顫音','Rhotic'],['邊音','Lateral'],['半元音','Approximant']];
+var P2C=[['m',0,0,'m'],['n',0,1,'n'],['ng',0,3,'ŋ'],['p',1,0,'p'],['t',1,1,'t'],['k',1,3,'k'],['ʼ',1,4,'ʡ'],['^',1,5,'ʔ'],['c',2,1,'ts'],['f',3,0,'f'],['s',3,1,'s'],['x',3,3,'x',1],['h',3,5,'h'],['d',4,1,'ɬ',1],['l',5,1,'ɾ'],['r',6,1,'r'],['w',7,0,'w'],['y',7,2,'j']];
+var P2COL=[['唇','Labial'],['齒・齒齦','Dental/Alv.'],['硬顎','Palatal'],['軟顎','Velar'],['咽頭','Pharyngeal'],['喉','Glottal']];
+var P2ROW=[['鼻音','Nasal'],['塞音','Plosive'],['塞擦音','Affricate'],['擦音','Fricative'],['側擦音','Lat. fric.'],['閃音','Tap/Flap'],['顫音','Trill'],['半元音','Approximant']];
 var au=null;
 function play(c){try{if(au)au.pause();au=new Audio(AUD[L[c][0]]);au.play().catch(function(){});}catch(e){}}
 function blk(c){var d=document.createElement('div');BL[c]=d;d.className='blk';d.style.background=L[c][1];d.style.color=L[c][2];d.innerHTML='<span>'+c+'</span>'+(ZY[c]?'<i class="zy" style="font-style:normal">'+ZY[c][0]+'</i>':'');if(ZY[c]&&ZY[c][1])d.classList.add('uncertain');if(IPA[c]){d.insertAdjacentHTML('beforeend','<i class="ipa">['+IPA[c][0]+']</i>');if(IPA[c][1])d.classList.add('ipaq');}
